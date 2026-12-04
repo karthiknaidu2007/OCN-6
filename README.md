@@ -64,8 +64,66 @@ Fiber length	5–20 m
 <img width="561" height="461" alt="image" src="https://github.com/user-attachments/assets/0f298da2-0dc1-43fd-bab6-0641a5210748" />
 
 ## Python Code
+```
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+h, c, lam, B, nsp = 6.626e-34, 3e8, 1550e-9, 50e9, 1.2
+nu = c / lam
+
+# 1. Gain vs Pump Power
+pump = np.linspace(0.01, 0.2, 50)
+G = 1 + 50 * pump / (pump + 0.05)
+GdB = 10 * np.log10(G)
+
+plt.figure()
+plt.plot(pump, GdB)
+plt.xlabel("Pump Power (W)")
+plt.ylabel("Gain (dB)")
+plt.title("Gain vs Pump Power")
+plt.grid()
+plt.show()
+
+# 2. EDFA Gain Spectrum
+w = np.linspace(1525, 1565, 100)
+spectrum = 30 * np.exp(-((w - 1535) / 10)**2)
+
+plt.figure()
+plt.plot(w, spectrum)
+plt.xlabel("Wavelength (nm)")
+plt.ylabel("Gain (dB)")
+plt.title("EDFA Gain Spectrum")
+plt.grid()
+plt.show()
+
+# 3. Noise Figure vs Gain
+F = 2 * nsp * (G - 1) / G
+NF = 10 * np.log10(F)
+
+plt.figure()
+plt.plot(GdB, NF)
+plt.xlabel("Gain (dB)")
+plt.ylabel("Noise Figure (dB)")
+plt.title("Noise Figure vs Gain")
+plt.grid()
+plt.show()
+
+# ASE power calculation
+Pase = 2 * nsp * (G - 1) * h * nu * B
+
+print("EDFA PERFORMANCE RESULTS")
+print("Maximum Gain =", round(max(GdB), 2), "dB")
+print("ASE Power at maximum gain =", f"{Pase[-1]:.3e}", "W")
+print("Simulation completed.")
+```
+## Tabulation
+<img width="1600" height="961" alt="image" src="https://github.com/user-attachments/assets/a171a67b-04f8-4240-9081-c34c4cbdd05e" />
 
 ## Output
+<img width="563" height="455" alt="image" src="https://github.com/user-attachments/assets/8c986839-8a9c-430e-9272-dde6bf50cd34" />
+<img width="562" height="455" alt="image" src="https://github.com/user-attachments/assets/45bad641-929f-475b-848f-f362d367cc35" />
+<img width="576" height="455" alt="image" src="https://github.com/user-attachments/assets/2ef65d55-4580-495e-851a-072aa028d218" />
 
 ## Result
-
+The EDFA performance was successfully analyzed using Python simulation. The amplifier gain and noise performance were studied, and the relationship between input power, output power, gain, and noise figure was observed.
